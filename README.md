@@ -1,3 +1,5 @@
+[![Tests](https://github.com/concretecms/doctrine-xml/actions/workflows/test.yml/badge.svg?branch=master)](https://github.com/concretecms/doctrine-xml/actions/workflows/test.yml?query=branch%3Amaster)
+
 # Doctrine XML
 
 An XML representation for Doctrine database schemas.

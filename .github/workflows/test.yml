@@ -13,8 +13,34 @@ on:
       - master
 
 jobs:
-  tests:
-    name: ${{ matrix.php-version }} on ${{ matrix.os }} ${{ matrix.composer-flags }}
+  php-syntax:
+    name: Check PHP ${{ matrix.php-version }} Syntax
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php-version:
+          - "7.1"
+          - "8.6"
+    steps:
+      -
+        name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php-version }}
+          tools: none
+          coverage: none
+          extensions: opcache
+      -
+        name: Checkout
+        uses: actions/checkout@v7
+      -
+        name: Check syntax
+        uses: mlocati/check-php-syntax@v1
+        with:
+          fail-on-warnings: true
+
+  phpunit:
+    name: PHPUnit ${{ matrix.php-version }} on ${{ matrix.os }} ${{ matrix.composer-flags }}
     strategy:
       matrix:
         include:
@@ -75,23 +101,18 @@ jobs:
             composer-version: "2"
             phpunit-version: "9"
           -
-            os: windows-latest
-            php-version: "7.4"
-            composer-version: "2.2"
+            os: ubuntu-latest
+            php-version: "8.6"
+            composer-version: "2"
             phpunit-version: "9"
           -
             os: windows-latest
-            php-version: "8.3"
+            php-version: "7.1"
             composer-version: "2.2"
-            phpunit-version: "9"
+            phpunit-version: "7"
           -
             os: windows-latest
-            php-version: "8.4"
-            composer-version: "2.2"
-            phpunit-version: "9"
-          -
-            os: windows-latest
-            php-version: "8.5"
+            php-version: "8.6"
             composer-version: "2.2"
             phpunit-version: "9"
     runs-on: ${{ matrix.os }}
@@ -106,7 +127,7 @@ jobs:
           coverage: none
       -
         name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       -
         name: Install Composer dependencies
         run: composer update --optimize-autoloader --no-progress --ansi --no-interaction ${{ matrix.composer-flags }}

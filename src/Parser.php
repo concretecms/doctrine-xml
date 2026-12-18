@@ -60,7 +60,7 @@ class Parser
     public static function fromDocument($xml, AbstractPlatform $platform, $checkXml = true, $normalizeXml = false, $tableFilter = null, $platformVersion = null, ?SchemaConfig $schemaConfig = null)
     {
         if ($checkXml || $normalizeXml) {
-            if (is_a($xml, '\SimpleXMLElement')) {
+            if ($xml instanceof \SimpleXMLElement) {
                 $xml = $xml->asXML();
             }
             if ($normalizeXml) {
@@ -73,7 +73,7 @@ class Parser
                 }
             }
         }
-        if (is_a($xml, '\SimpleXMLElement')) {
+        if ($xml instanceof \SimpleXMLElement) {
             $xDoc = $xml;
         } else {
             $preUseInternalErrors = libxml_use_internal_errors(true);
